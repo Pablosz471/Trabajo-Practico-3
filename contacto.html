@@ -1,66 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Campo Quijano</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Campo quijano</h1>  
-        <h2>El portal de los Andes</h2>
-        <h3>Historia y cultura</h3>
-        <nav>
-            <ul>
-                <a href="index.html">Inicio</a>
-                <a href="info.html">Info</a>
-                <a href="contacto.html">Contacto</a>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <form method="POST" action="">
-            <fieldset>
-                <legend>Datos Personales </legend>
-                <label for="nombre">Nombre:</label>
-                <input type="text" id="nombre" name="nombre"><br>
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email"><br>
-                <label for="pass">Contraseña:</label>
-                <input type="password" id="pass" name=""pass
-            </fieldset>
 
-            <fieldset>
-                <legend>Preferencias</legend>
-                <label for="mensaje">Mensaje:</label>
-                <textarea id="mensaje" name="mensaje"></textarea>
-                <label for="evento">Evento favorito:</label>
-                <select id="evento" name="evento">
-                    <option> Carnaval </option>}
-                    <option> Fiesta de la virgen</option>
-                    <option>Desfile de 9 de Julio</option>
-                </select><br>
-                <p> Has visitado Campo Quijano?</p>
-                <input type="radio" id="si" name="visita" value="si">
-                <label for="si">Si</label>
-                <input type="radio" id="no" name="visita" value="no"
-                <label for="no">No</label><br>
+  <header class="header">
+    <h1 class="titulo-principal">Campo Quijano</h1>
+    <h2 class="subtitulo">El Portal de los Andes</h2>
+    <h3 class="sub-subtitulo">Historia y Cultura</h3>
+    <nav class="navegacion">
+      <ul class="menu">
+        <li><a href="index.html" class="menu-link">Inicio</a></li>
+        <li><a href="info.html"  class="menu-link">Info</a></li>
+        <li><a href="contacto.html" class="menu-link activo">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
 
-                <p>Intereses</p>
-                <input type="checkbox" id="turismo" name="intereses" value="turismo">
-                <label for="turismo">Turismo</label>
-                <input type="checkbox" id="cultura" name="intereses" value="cultura">
-                <label for="cultura">Cultura</label>
-            </fieldset>
-            <button type="submit">Enviar</button>
-            <button type="reset">Resetear</button>
-        </form>
+  <main class="formulario-seccion">
 
-        <h2>Mapa</h2>
-        <<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28948.467071197963!2d-65.6396326!3d-24.91304095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941be516be38b5f7%3A0x9bf5db3fab2ab4b1!2sCampo%20Quijano%2C%20Salta!5e0!3m2!1ses-419!2sar!4v1777075224601!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>"
-    </main>
-    <footer>
-        <p>&copy;Pablo- 2026</p>
-    </footer>
-</body>}
+    <form method="POST" action="">
+
+      <!-- DATOS PERSONALES -->
+      <fieldset>
+        <legend>Datos Personales</legend>
+
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo">
+        </div>
+
+        <div class="campo">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com">
+        </div>
+
+        <div class="campo">
+          <label for="pass">Contraseña</label>
+          <input type="password" id="pass" name="pass" placeholder="••••••••">
+        </div>
+      </fieldset>
+
+      <!-- PREFERENCIAS -->
+      <fieldset>
+        <legend>Preferencias</legend>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribí tu consulta o comentario..."></textarea>
+        </div>
+
+        <div class="campo">
+          <label for="evento">Evento favorito</label>
+          <select id="evento" name="evento">
+            <option value="">— Seleccioná un evento —</option>
+            <option value="carnaval">Carnaval</option>
+            <option value="virgen">Fiesta de la Virgen</option>
+            <option value="9julio">Desfile del 9 de Julio</option>
+            <option value="santiago">Fiesta de Santiago Apóstol</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>¿Has visitado Campo Quijano?</label>
+          <div class="grupo-radio">
+            <div class="opcion-radio">
+              <input type="radio" id="si" name="visita" value="si">
+              <label for="si">Sí</label>
+            </div>
+            <div class="opcion-radio">
+              <input type="radio" id="no" name="visita" value="no">
+              <label for="no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label>Intereses</label>
+          <div class="grupo-check">
+            <div class="opcion-check">
+              <input type="checkbox" id="turismo" name="intereses" value="turismo">
+              <label for="turismo">Turismo</label>
+            </div>
+            <div class="opcion-check">
+              <input type="checkbox" id="cultura" name="intereses" value="cultura">
+              <label for="cultura">Cultura</label>
+            </div>
+            <div class="opcion-check">
+              <input type="checkbox" id="historia" name="intereses" value="historia">
+              <label for="historia">Historia</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grupo-botones">
+          <button type="submit" class="btn-enviar">Enviar</button>
+          <button type="reset"  class="btn-reset">Resetear</button>
+        </div>
+      </fieldset>
+
+    </form>
+
+    <!-- MAPA -->
+    <h2 class="seccion-titulo" style="margin-top:10px;">Ubicación</h2>
+    <div class="mapa-quijano">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28948.467071197963!2d-65.6396326!3d-24.91304095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x941be516be38b5f7%3A0x9bf5db3fab2ab4b1!2sCampo%20Quijano%2C%20Salta!5e0!3m2!1ses-419!2sar!4v1777075224601!5m2!1ses-419!2sar"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Mapa de Campo Quijano">
+      </iframe>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-img-quijano">
+      <img class="imagen-footer" src="Imagenes/Portada_pueblo.jpg" alt="Panorámica de Campo Quijano">
+    </div>
+    <p class="footer-copy"> 2026 | <span>Pablo</span> | Programación III</p>
+  </footer>
+
+</body>
 </html>

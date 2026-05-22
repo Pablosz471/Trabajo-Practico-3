@@ -1,106 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Información - Campo Quijano</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información — Campo Quijano</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-    <h1>Campo Quijano</h1>
-    <h2>El Portal de los Andes</h2>
-    <h3>Historia y Cultura</h3>
-    <nav>
-    <ul>
-        <a href="index.html">Inicio</a>
-        <a href="info.html">Información</a>
-        <a href="contacto.html">Contacto</a>
-    </ul>
-    </nav>
-</header>
 
-<main>
-    <section>
-    <h2>Datos relevantes</h2>
-    <!-- ponerle borde al cuadro -->
-    <table>
+  <header class="header">
+    <h1 class="titulo-principal">Campo Quijano</h1>
+    <h2 class="subtitulo">El Portal de los Andes</h2>
+    <h3 class="sub-subtitulo">Historia y Cultura</h3>
+    <nav class="navegacion">
+      <ul class="menu">
+        <li><a href="index.html" class="menu-link">Inicio</a></li>
+        <li><a href="info.html"  class="menu-link activo">Info</a></li>
+        <li><a href="contacto.html" class="menu-link">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenido">
+
+    <!-- TABLA -->
+    <div class="card">
+      <h2 class="seccion-titulo">Datos Históricos</h2>
+      <table class="tabla-datos">
         <thead>
-        <tr>
+          <tr>
             <th>Año</th>
             <th>Evento</th>
             <th>Ubicación</th>
             <th>Importancia</th>
-        </tr>
+          </tr>
         </thead>
         <tbody>
-        <tr>
+          <tr>
             <td>1921</td>
             <td>Fundación del pueblo</td>
             <td>Valle de Lerma</td>
-            <td>Inicio ferroviario hacia chile</td>
-        </tr>
-        <tr>
+            <td>Inicio del trazado ferroviario hacia Chile</td>
+          </tr>
+          <tr>
             <td>1948</td>
             <td>Construcción del Tren a las Nubes</td>
             <td>Quebrada del Toro</td>
-            <td>Turismo internacional y nacional</td>
-        </tr>
-        <tr>
+            <td>Impulso al turismo nacional e internacional</td>
+          </tr>
+          <tr>
             <td>1948</td>
-            <td>Ignauguracion de el tren a las nubes</td>
+            <td>Inauguración del Tren a las Nubes</td>
             <td>Quebrada del Toro</td>
-            <td>Turismo internacional y nacional</td>  
-        </tr>
-        <tr>
+            <td>Hito en la historia ferroviaria argentina</td>
+          </tr>
+          <tr>
             <td>Actualidad</td>
-            <td>Fiesta de Santiago Apostol</td>
+            <td>Fiesta de Santiago Apóstol</td>
             <td>Campo Quijano</td>
-            <td>Evento cultural del patrono del municipio</td>
-        </tr>
+            <td>Celebración cultural del patrono municipal</td>
+          </tr>
         </tbody>
         <tfoot>
-            <tr>
-                <td colspan="4">Información actualizada al 2023</td>
-            </tr>
+          <tr>
+            <td colspan="4">Información actualizada al 2026</td>
+          </tr>
         </tfoot>
-    </table>
+      </table>
+    </div>
 
-    <h2>Listas</h2>
-    <ol>
-        <li>Fiesta de Santiago Apostol</li>
+    <!-- LISTAS -->
+    <div class="card">
+      <h2 class="seccion-titulo">Lugares y Eventos</h2>
+
+      <p class="subtitulo-lista">Eventos destacados</p>
+      <ol class="lista-ordenada">
+        <li>Fiesta de Santiago Apóstol</li>
         <li>Tren a las Nubes</li>
         <li>Monumento al Ingeniero Maury</li>
         <li>Carnaval</li>
-    </ol>
-    <ul>
+      </ol>
+
+      <p class="subtitulo-lista">Localidades del municipio</p>
+      <ul class="lista-desordenada">
         <li>La Silleta</li>
         <li>Campo Quijano</li>
-        <li>Corralito</li>  
+        <li>Corralito</li>
         <li>Río Blanco</li>
         <li>Estación Chorillos</li>
-    
-    </ul> Plazas
-        <ul>
-            <li>Plaza 9 de Julio</li>
-            <li>Plaza San Martin</li>
-            <li>Plaza Belgrano</li>
-            <li>Plaza 24 de Septiembre</li>
-        </ul>
-    <dl>
-        <dt><strong>Plaza 9 de Julio</strong></dt>
-        <dd>Plaza principal del municipio</dd>
-        <dt><strong>Tren a las Nubes</strong></dt>
-        <dd>Recorrido ferroviario turistico</dd>
-        <dt><strong>Valle de Lerma</strong></dt>
-        <dd>Region donde se ubica el municipio</dd>
-    </dl>
-    <p>Visita el <a href="https://turismosalta.gov.ar" target="_blank" rel="noopener noreferrer">sitio oficial de Turismo Salta</a>.</p>
-    </section>
-</main>
+      </ul>
 
-<footer>
-    <p>&copy; Pablo y equipo - 2026</p>
-</footer>
+      <p class="subtitulo-lista">Plazas principales</p>
+      <ul class="lista-desordenada">
+        <li>Plaza 9 de Julio</li>
+        <li>Plaza San Martín</li>
+        <li>Plaza Belgrano</li>
+        <li>Plaza 24 de Septiembre</li>
+      </ul>
+
+      <dl class="lista-definicion">
+        <dt>Plaza 9 de Julio</dt>
+        <dd>Plaza principal del municipio, corazón cívico de Campo Quijano.</dd>
+        <dt>Tren a las Nubes</dt>
+        <dd>Recorrido ferroviario turístico que atraviesa la Quebrada del Toro.</dd>
+        <dt>Valle de Lerma</dt>
+        <dd>Región fértil donde se ubica el municipio, puerta de acceso a la Puna.</dd>
+      </dl>
+
+      <p class="parrafo">
+        Más información en el
+        <a href="https://turismosalta.gov.ar" target="_blank" rel="noopener noreferrer" class="link-externo">
+          sitio oficial de Turismo Salta
+        </a>.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-img-wrapper">
+      <img class="imagen-footer" src="Imagenes/Portada_pueblo.jpg" alt="Panorámica de Campo Quijano">
+    </div>
+    <p class="footer-copy">2026 | <span>Pablo</span> | Programación III</p>
+  </footer>
+
 </body>
 </html>
-

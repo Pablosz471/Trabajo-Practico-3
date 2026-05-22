@@ -1,33 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAMPO QUIJANO</title>
+    <title>Campo Quijano — Portal de los Andes</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Campo quijano</h1>  
-        <h2>El portal de los Andes</h2>
-        <h3>Historia y cultura</h3>
-        <nav>
-            <ul>
-                <a href="index.html">Inicio</a>
-                <a href="info.html">Info</a>
-                <a href="contacto.html">Contacto</a>
-            </ul>
+
+    <header class="header">
+        <h1 class="titulo-principal">Campo Quijano</h1>
+        <h2 class="subtitulo">El Portal de los Andes</h2>
+        <h3 class="sub-subtitulo">Historia y Cultura</h3>
+        <nav class="navegacion">
+        <ul class="menu">
+        <li><a href="index.html" class="menu-link activo">Inicio</a></li>
+        <li><a href="info.html"  class="menu-link">Info</a></li>
+        <li><a href="contacto.html" class="menu-link">Contacto</a></li>
+        </ul>
         </nav>
     </header>
-<main>
-    <section>
-        <p>Campo Quijano es una ciudad de la provincia de Salta, ubicada en el departamento Rosario de Lerma, a unos 36 km al sudoeste de la ciudad de Salta, capital de la provincia. Este municipio es uno de los más grandes de la provincia, abarcando las localidades de La Silleta, Campo Quijano (capital del municipio), Corralito, Río Blanco, Estación Chorillos, Ingeniero Maury, Gobernador Sola, El Alfarcito, Las Cuevas y Santa Rosa de Tastil y alrededores. </p>
-        <br>
-        <p>Se encuentra en el valle de Lerma, el acceso más práctico hacia la Puna, lo que le ha valido el nombre de Portal de los Andes; el Tren a las Nubes bordea la ciudad en su recorrido, y un monumento en ella honra la memoria del ingeniero Richard Maury, constructor del tendido ferroviario.</p>
-    </section>
-</main>
-<footer>
-    <img src="Imagenes/Portada_pueblo.jpg" alt="Portada del pueblo Campo Quijano">   
-</footer>
-<br>
+
+    <main class="contenido">
+
+        <div class="card">
+            <h2 class="seccion-titulo">Bienvenidos</h2>
+            <p class="parrafo">
+                Campo Quijano es una ciudad de la provincia de Salta, ubicada en el departamento Rosario de Lerma,
+                a unos 36 km al sudoeste de la capital provincial. Su municipio es uno de los más extensos de
+                la provincia e incluye las localidades de La Silleta, Corralito, Río Blanco, Estación Chorillos,
+                Ingeniero Maury, Gobernador Sola, El Alfarcito, Las Cuevas y Santa Rosa de Tastil.
+        </p>
+        <p class="parrafo">
+            Enclavada en el Valle de Lerma, es el acceso más práctico hacia la Puna salteña, lo que le valió
+            el nombre de <strong>Portal de los Andes</strong>. El famoso Tren a las Nubes bordea la ciudad en su
+            recorrido, y un monumento honra la memoria del ingeniero Richard Maury, constructor del tendido
+            ferroviario que une Argentina con Chile.
+        </p>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-img-wrapper">
+        <img class="imagen-footer" src="Imagenes/Portada_pueblo.jpg" alt="Panorámica de Campo Quijano">
+        </div>
+        <p class="footer-copy">2026|<span>Pablo</span>|Programación III</p>
+    </footer>
+
 </body>
 </html>

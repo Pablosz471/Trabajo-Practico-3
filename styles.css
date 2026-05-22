@@ -1,0 +1,530 @@
+/* Sin esto, el navegador usaría Arial por defecto. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+
+/* :root
+    Acá defino "nombres" para los valores que
+    más se repiten (colores, sombras, etc).
+    si quiero cambiar un color en toda la pagina lo cambio uNA sola vez acá
+    y se actualiza en todos lados automáticamente.
+ */
+:root {
+    --color-tierra: #8B5E3C;
+    /* marrón cálido — botones, bordes, títulos */
+    --color-ocre: #C4882F;
+    /* dorado andino — acentos, hover, subrayados */
+    --color-arena: #F2E4C8;
+    /* beige claro — fondos de fieldset, footer */
+    --color-verde: #4A6741;
+    /* verde serrano — subtítulos de listas */
+    --color-cielo: #7EA8BE;
+    /* azul cielo — barra decorativa del header */
+    --color-oscuro: #2C1F14;
+    /* casi negro — footer, texto oscuro */
+    --color-medio: #5C3D2E;
+    /* marrón medio — texto de párrafos */
+    --color-claro: #FAF6EF;
+    /* blanco cálido — fondo de toda la página */
+    --color-blanco: #FFFFFF;
+    /* blanco puro — fondo de cards y formulario */
+
+    --sombra: 0 4px 20px rgba(44, 31, 20, 0.18);
+    /* sombra suave para cards y tablas */
+    --radio: 8px;
+    /* redondez de esquinas en cajas y botones */
+    --transicion: 0.3s ease;
+    /* duración de animaciones hover (suave) */
+}
+
+
+/*
+    Esto elimina todos los margenes y padding por defecto del navegador */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /*Evita que los elementos se salgan del contenedor */
+    margin: 0;
+    padding: 0;
+}
+
+/*BODY 
+Aqui se aplica a todo el contenido visible, defino fuente, fondo y color de texto para las 3 paginas
+*/
+body {
+    font-family: 'Lato', sans-serif; /* fuente principal del cuerpo */
+    background-color: var(--color-claro);
+    color: var(--color-oscuro); /* color de texto */
+    line-height: 1.7; /* espaciado entre líneas del texto */
+}
+
+
+/*
+HEADER 
+Encabezado de las 3 paginas, con imagen de fondo con overlay oscuro  
+*/
+.header {
+    position: relative; /* necesario para que el ::after se posicione adentro */
+    min-height: 320px; /* altura mínima del header */
+    display: flex; /* activo el flexbox para centrar el contenido */
+    flex-direction: column; /* apila los hijos verticalmente */
+    align-items: center; /* centra horizontalmente */
+    justify-content: center; /* centra verticalmente */
+    text-align: center; /* centra el texto dentro de cada línea */
+    padding: 60px 20px 40px; 
+    overflow: hidden; /* oculta lo que se salga del header */
+
+    /* FONDO: dos capas apiladas
+    capa 1 (encima): gradiente oscuro semitransparente — oscurece la foto
+    capa 2 (debajo): foto de fondo*/
+    background-image:
+        linear-gradient(to bottom, rgba(33, 13, 8, 0.55) 0%, rgba(55, 21, 26, 0.65) 60%, rgba(31, 13, 8, 0.85) 100%),
+        url(Imagenes/Fondo.jpg);
+    background-size: cover; /* la foto cubre todo el header sin repetir */
+    background-position: center 40%; /* centra la foto, un poco hacia arriba */
+}
+
+/* ::after crea un elemento visual "falso" sin tocar el HTML.
+   Siempre necesita content: '' para existir. */
+.header::after {
+    content: '';
+    position: absolute; /* se posiciona relativo al .header (que tiene position: relative) */
+    bottom: 0; 
+    left: 0;
+    right: 0;
+    height: 5px; 
+    background: linear-gradient(90deg, var(--color-verde), var(--color-ocre), var(--color-cielo));
+}
+
+
+.titulo-principal {
+    font-family: 'Playfair Display', serif; /* fuente elegante solo para el título */
+    font-size: clamp(2.2rem, 5vw, 4rem); /* esto es para que el titulo sea mas grande en pantallas grandes y mas chico en pantallas chicas */
+    font-weight: 900; /* extra negrita */
+    color: var(--color-blanco);
+    letter-spacing: 0.05em; /* esto separa un poco las letras */
+    text-transform: uppercase; /* Mayusculas */
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); /* Aqui agrego sombreado */
+    animation: fadeDown 0.8s ease both; /* el titulo entra desde arriba al cargar */
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    font-style: italic; /* cursiva */
+    color: var(--color-arena);
+    margin: 8px 0 4px;
+    animation: fadeDown 0.9s ease 0.1s both; /* esto es para que el subtítulo entre después del título */
+}
+
+.sub-subtitulo {
+    font-size: 0.95rem;
+    font-weight: 300; /* más liviano que el subtítulo */
+    color: var(--color-arena);
+    letter-spacing: 0.15em; /* Esto separa un poco las letras */
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown 1s ease 0.2s both;
+}
+
+
+.navegacion {
+    animation: fadeDown 1s ease 0.3s both; /* esto es para que la navegación entre después del subtítulo */
+}
+
+
+.menu {
+    list-style: none;/* elimina los puntos de la lista */
+    display: flex; /* pone los <li> en fila horizontal */
+    gap: 6px; /* espacio entre cada botón */
+    flex-wrap: wrap; /* si no entran, pasan a la siguiente línea */
+    justify-content: center; 
+}
+
+.menu li {
+    display: inline; /* asegura que los <li> esten en fila */
+}
+
+.menu-link {
+    display: inline-block; /* hace que el padding funcione correctamente */
+    padding: 8px 24px; /* espacio interno del botón */
+    color: var(--color-blanco);
+    text-decoration: none;
+    /* sin subrayado */
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 2px solid rgba(255, 255, 255, 0.4); /* Para el borde semitransparente */
+    border-radius: 30px; /* hace una forma de cápsula */
+    transition: background var(--transicion), border-color var(--transicion), color var(--transicion); /* hace que los cambios de color sean suaves (no instantáneos) */
+}
+
+/* hover: cuando el mouse pasa encima */
+.menu-link:hover,
+.menu-link.activo {
+    /* .activo se pone manualmente en la página actual */
+    background: var(--color-ocre);
+    border-color: var(--color-ocre);
+    color: var(--color-blanco);
+}
+
+
+/* 
+    CONTENIDO PRINCIPAL — INDEX E INFO
+ */
+.contenido {
+    max-width: 860px; /* el texto no se extiende más de 860px o lo que yo le indique */
+    margin: 0 auto; /* centra el contenedor en la página */
+    padding: 50px 30px;
+}
+
+.parrafo {
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+    line-height: 1.8; /* Esto me da bastante espacio entre líneas, osea más legible */
+    color: var(--color-medio);
+    text-align: justify; /* Me justifica el texto en ambos lados */
+}
+
+
+.seccion-titulo {
+    font-family: 'Playfair Display', serif; 
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--color-tierra);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-ocre); /* Me genera una línea dorada debajo del título */
+    display: inline-block; /* el borde del título tiene el mismo ancho que el texto */
+}
+
+
+/* 
+    CARD — CAJA BLANCA CON SOMBRA
+    Contiene cada sección de contenido.
+ */
+.card {
+    background: var(--color-blanco);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra); /* sombra suave para "elevar" la caja */
+    padding: 30px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--color-ocre); /* Me genera una franja a la izquierda */
+}
+
+
+/* TABLA de info.html*/ 
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse; /* celdas sin separarse entre sí */
+    margin: 20px 0 30px;
+    font-size: 0.95rem;
+    background: var(--color-blanco);
+    border-radius: var(--radio);
+    overflow: hidden; /* recorta las esquinas redondeadas */
+    box-shadow: var(--sombra); 
+}
+
+/* Encabezado de la tabla: fondo marrón con texto blanco */
+.tabla-datos thead tr {  /* Con thead tr me aseguro que solo se aplique al encabezado*/
+    background: var(--color-tierra);
+    color: var(--color-blanco);
+}
+
+.tabla-datos th {   /* th es cada celda del encabezado */
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+}
+
+.tabla-datos td { /* td es cada celda del cuerpo de la tabla */
+    padding: 12px 16px;
+    border-bottom: 1px solid #e8ddd0; /* Para línea suave entre filas */
+    color: var(--color-medio);
+}
+
+/* Fila se ilumina levemente al pasar el mouse */
+.tabla-datos tbody tr:hover { /* el hover es para que al pasar el mouse por cada fila se ilumine */
+    background: #fdf4e7;
+}
+
+/* Pie de tabla */
+.tabla-datos tfoot td {
+    background: var(--color-arena);
+    color: var(--color-tierra);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 16px;
+    text-align: center;
+}
+
+/*    LISTAS de info.html */
+.lista-ordenada, /* uso coma para aplicar el mismo estilo a ambas clases */
+.lista-desordenada {
+    margin: 10px 0 20px 20px; /* Para una sangría izquierda para los puntos */
+    color: var(--color-medio);
+}
+
+.lista-ordenada li,
+.lista-desordenada li {
+    margin-bottom: 6px; 
+    padding-left: 4px;
+}
+
+.lista-ordenada li::marker { /* ::marker es el selector para el número o punto de la lista */
+    color: var(--color-ocre);
+    font-weight: 700;
+}
+
+.lista-desordenada li::marker { /*Me colorea el punto de las listas desordenadas */
+    color: var(--color-verde);
+}
+
+.lista-definicion dt { /* dt es el término a definir, es decir, la palabra que se va a explicar */
+    font-weight: 700;
+    color: var(--color-tierra);
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+}
+
+.lista-definicion dd { /* dd es la definición del término, es decir, la explicación de la palabra */
+    margin-left: 18px;
+    color: var(--color-medio);
+    border-left: 3px solid var(--color-arena); /*Para una franja lateral decorativa */
+    padding-left: 10px;
+}
+
+.subtitulo-lista { 
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--color-verde);
+    margin: 20px 0 8px;
+    font-weight: 700;
+}
+
+.link-externo { /* Para el link al sitio de turismo*/
+    color: var(--color-ocre);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent; /* Para un borde invisible por defecto */
+    transition: border-color var(--transicion);
+}
+
+.link-externo:hover { /* Al hacer hover aparece el subrayado dorado */
+    border-color: var(--color-ocre);
+}
+
+
+/* FORMULARIO de contacto.html*/
+
+.formulario-seccion {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+fieldset { /* fieldset es el contenedor de cada sección del formulario */
+    border: 2px solid var(--color-arena);
+    border-radius: var(--radio);
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--color-blanco);
+    box-shadow: var(--sombra);
+}
+
+legend { /* legend es el título del fieldset */
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-tierra);
+    padding: 0 10px; /* Me da espacio para que el texto no toque el borde */
+}
+
+.campo { /* cada campo del formulario (label + input) */
+    display: flex; 
+    flex-direction: column; /* label arriba, input abajo */
+    margin-bottom: 16px;
+}
+
+.campo label { /* label es el texto que describe cada campo (por ej: "Nombre") */
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-medio);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 6px; /*Es el espacio entre el label y el input */
+}
+
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo textarea,
+.campo select { /* Aplico el mismo estilo a todos los tipos de campos comunes */
+    padding: 10px 14px;
+    border: 2px solid #ddd0be; /* Me esta dando un borde arena por defecto */
+    border-radius: var(--radio);
+    font-family: 'Lato', sans-serif; /* hereda la fuente del body */
+    font-size: 0.97rem;
+    color: var(--color-oscuro);
+    background: var(--color-claro);
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+    outline: none; /* Me elimina el borde azul del navegador */
+}
+
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus { /* : focus es el estado cuando el usuario hace click en el campo */
+    border-color: var(--color-ocre);
+    box-shadow: 0 0 0 3px rgba(196, 136, 47, 0.18); /* me da un efecto de sombra */
+}
+
+.campo textarea { /* estilo específico para el mensaje */
+    min-height: 100px;
+    resize: vertical; /* el usuario va a poder agrandar el textarea solo verticalmente */
+}
+
+.grupo-radio,
+.grupo-check { /* contenedor de las opciones de radio o checkbox */
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.opcion-radio label,
+.opcion-check label { /* label que envuelve cada opción (input + texto) */
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-transform: none; /* no mayúsculas para las opciones */
+    color: var(--color-medio);
+    display: flex;
+    align-items: center; /* alinea el input y el texto verticalmente */
+    gap: 6px;
+    cursor: pointer; /* el cursor cambia a manito */
+}
+
+.opcion-radio input[type="radio"],
+.opcion-check input[type="checkbox"] { /* estilo para los inputs de tipo radio y checkbox */
+    accent-color: var(--color-ocre);
+    width: 16px;
+    height: 16px;
+}
+
+
+.grupo-botones {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.btn-enviar,
+.btn-reset { /* estilos compartidos por ambos botones */
+    padding: 12px 32px;
+    border: none;
+    border-radius: 30px; /* Le da forma de cápsula */
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.btn-enviar { /* Botón principal*/
+    background: var(--color-tierra);
+    color: var(--color-blanco);
+    box-shadow: 0 4px 14px rgba(139, 94, 60, 0.4);
+}
+
+.btn-enviar:hover { /* Al hacer hover, el botón se eleva y cambia a dorado */
+    background: var(--color-ocre);
+    transform: translateY(-2px); /* sube 2px para el efecto de elevación */
+    box-shadow: 0 6px 18px rgba(196, 136, 47, 0.4);
+}
+
+.btn-reset { /* Botón secundario*/
+    background: transparent;
+    color: var(--color-tierra);
+    border: 2px solid var(--color-tierra);
+}
+
+.btn-reset:hover {
+    background: var(--color-arena);
+    transform: translateY(-2px);
+}
+
+
+/*  MAPA de contacto.html*/
+.mapa-quijano {
+    margin: 30px 0;
+    border-radius: var(--radio);
+    overflow: hidden; /* Merecorta las esquinas del mapa */
+    box-shadow: var(--sombra);
+    border: 4px solid var(--color-arena);
+    /* marco arena alrededor del mapa */
+}
+
+.mapa-quijano iframe { /* el iframe es el mapa de Google Maps */
+    display: block; /* Me elimina el espacio en blanco que dejan los inline por defecto */
+    width: 100%;
+    height: 380px;
+    border: 0;
+}
+
+
+/* FOOTER - Aparece al final de las 3 páginas */
+.footer {
+    background: var(--color-oscuro);
+    text-align: center;
+    padding: 0;
+    overflow: hidden; /* Me recorta la imagen si se sale */
+}
+
+.footer-img-quijano{ /* Esto me limita la altura */
+    position: relative;
+    max-height: 240px;
+    overflow: hidden;
+}
+
+.imagen-footer { /* Es la imagen que se muestra en el footer */
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover; /* recorta la imagen para que llene el espacio sin deformarse */
+    display: block;
+    opacity: 0.75; /* hace la imagen más clara */
+}
+
+.footer-copy { /* Es para el texto debajo de la imagen */
+    background: var(--color-oscuro);
+    color: var(--color-arena);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+}
+
+.footer-copy span { /* span es para resaltar Pablo */
+    color: var(--color-ocre);
+    font-weight: 700;
+}
+
+/* keyframes es para crear animaciones personalizadas */
+/* llame fadeDown porque el elemento aparece desvaneciéndose y bajando desde arriba */
+@keyframes fadeDown { /* aqui defino el inicio y el final de la animación */
+    from {
+        opacity: 0; /* empieza invisible */
+        transform: translateY(-18px); /* empieza 18px más arriba */
+    }
+
+    to {
+        opacity: 1; /* termina visible */
+        transform: translateY(0); /* termina en su posición normal */
+    }
+}
